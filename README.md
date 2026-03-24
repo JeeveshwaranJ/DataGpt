@@ -1,69 +1,270 @@
-# DataGPT — Chat With Your Data
+# 🚀 DataGPT — Chat With Your Data
 
-**DataGPT** is a production-ready AI-powered data analysis platform that allows users to interact with their datasets using natural language. No more complex SQL or Pandas code—just ask your data questions and get instant insights, visualizations, and predictions.
+**DataGPT** is an AI-powered data analysis and editing workspace that allows users to upload datasets and interact with them using natural language.
 
-## 🚀 Features
+Users can ask questions about their data, generate visualizations, modify datasets through AI commands, and export cleaned data in multiple formats.
 
-- **Multi-format Support**: Upload CSV or Excel (XLSX) files seamlessly.
-- **Automated Dataset Analysis**: Instant overview of row counts, column types, missing values, and basic statistics.
-- **Natural Language Chat**: Ask questions like "Which product has the highest revenue?" or "Show monthly sales trend."
-- **Intelligent Query Engine**: Translates natural language into structured data operations (filtering, aggregation, sorting).
-- **Automatic Chart Generation**: AI suggests the most appropriate visualization (Bar, Line, Pie, Scatter) based on your query results.
-- **AI Insights**: Automatically generates high-level insights, identifying trends, anomalies, and patterns.
-- **Predictive Analytics**: Forecast future trends (e.g., "Predict next 3 months") using AI-driven time-series forecasting.
-- **Modern UI/UX**: A clean, professional dashboard built with React, Tailwind CSS, and Framer Motion.
+Instead of writing complex SQL or Pandas code, DataGPT uses **Google Gemini AI** to interpret natural language and convert it into safe Pandas operations.
 
-## 🛠️ Architecture
+Example queries and commands:
 
-- **Frontend**: React 19, Vite, Tailwind CSS 4.
-- **AI Engine**: Google Gemini AI (via `@google/genai`).
-- **Data Processing**: PapaParse (CSV), XLSX (Excel), Custom JS Data Engine.
-- **Visualizations**: Recharts.
-- **Animations**: Framer Motion.
-
-## 📦 Setup Instructions
-
-1. **Clone the repository**:
-   ```bash
-   git clone <repository-url>
-   cd datagpt
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Configure Environment Variables**:
-   Create a `.env` file in the root directory and add your Gemini API Key:
-   ```env
-   GEMINI_API_KEY=your_api_key_here
-   ```
-
-4. **Run the application**:
-   ```bash
-   npm run dev
-   ```
-
-5. **Build for production**:
-   ```bash
-   npm run build
-   ```
-
-## 💬 Example Questions
-
-Try asking these questions to explore your data:
-
-- "What are the top 5 categories by sales?"
-- "Show me the distribution of customer ages."
-- "Which region had the lowest profit last quarter?"
-- "Compare revenue across different product lines."
-- "Filter data where status is 'Completed' and price is greater than 100."
-
-## 🛡️ Security
-
-DataGPT executes data operations in a sandboxed frontend environment. It does not execute arbitrary code on your machine, ensuring that your data remains secure and private within the browser context.
+• Which product has the highest revenue?
+• Show monthly sales trend
+• Compare revenue by region
+• Delete rows where sales = 0
+• Remove duplicate records
+• Export the cleaned dataset as JSON
 
 ---
 
-Built with ❤️ by the DataGPT Team.
+# ✨ Features
+
+## 📂 Dataset Upload
+
+Upload datasets directly into the application.
+
+Supported formats:
+
+* CSV
+* Excel (.xlsx)
+
+The dataset is automatically converted into a **Pandas DataFrame**.
+
+---
+
+## 🧠 Natural Language Data Queries
+
+Users can analyze datasets using plain English.
+
+Examples:
+
+* Which product generated the highest revenue?
+* Show sales trend for the last year
+* Compare revenue by region
+* What are the top performing categories?
+
+The system uses **Google Gemini AI** to translate natural language queries into **Pandas operations**.
+
+---
+
+## ✏️ AI Data Editing (Agent-Based)
+
+DataGPT also supports **AI-powered dataset editing**.
+
+Users can modify datasets using simple instructions.
+
+Examples:
+
+* Delete rows where product = "Laptop"
+* Remove duplicate records
+* Filter rows where region = "Asia"
+* Fill missing values
+
+Example generated operation:
+
+```python
+df = df[df["product"] != "Laptop"]
+```
+
+The dataset updates instantly and becomes the **active working dataset**.
+
+---
+
+## 📊 Automatic Chart Generation
+
+Charts are automatically created based on query results.
+
+Supported charts:
+
+* Line charts
+* Bar charts
+* Pie charts
+
+Charts are generated using **Plotly**.
+
+---
+
+## 🧾 Interactive Data Table
+
+Users can view the dataset directly in the interface.
+
+Features include:
+
+* Scrollable data table
+* Data preview
+* Viewing modified datasets
+* Filtered results
+
+---
+
+## 📤 Export Modified Data
+
+Users can export the cleaned or modified dataset.
+
+Supported export formats:
+
+* CSV
+* Excel
+* JSON
+
+Example JSON export:
+
+```json
+[
+  {
+    "product": "Laptop",
+    "price": 1200,
+    "region": "Asia",
+    "sales": 150
+  },
+  {
+    "product": "Phone",
+    "price": 800,
+    "region": "Europe",
+    "sales": 220
+  }
+]
+```
+
+---
+
+# 🏗️ Architecture
+
+User uploads dataset
+↓
+Dataset converted to Pandas DataFrame
+↓
+Gemini AI interprets user request
+↓
+Pandas operation executed
+↓
+Charts / insights / modified dataset returned
+
+---
+
+# 🧱 Tech Stack
+
+Frontend
+Streamlit
+
+Backend
+Python
+
+AI Model
+Google Gemini API
+
+Data Processing
+Pandas
+NumPy
+
+Visualization
+Plotly
+
+Machine Learning
+Prophet (optional)
+
+---
+
+# 📁 Project Structure
+
+```
+DataGPT/
+│
+├── app.py
+│
+├── utils/
+│   ├── file_loader.py
+│   ├── dataset_summary.py
+│   ├── query_agent.py
+│   ├── data_editor_agent.py
+│   ├── chart_generator.py
+│
+├── models/
+│   └── prediction.py
+│
+├── prompts/
+│   ├── pandas_agent_prompt.txt
+│   └── data_edit_agent_prompt.txt
+│
+├── requirements.txt
+│
+└── README.md
+```
+
+---
+
+# ⚙️ Installation
+
+Clone the repository:
+
+```
+git clone https://github.com/yourusername/DataGPT.git
+```
+
+Navigate into the project:
+
+```
+cd DataGPT
+```
+
+Install dependencies:
+
+```
+pip install -r requirements.txt
+```
+
+---
+
+# 🔑 Environment Variables
+
+Create a `.env` file and add your Gemini API key.
+
+Example:
+
+```
+GEMINI_API_KEY=your_api_key_here
+```
+
+---
+
+# ▶️ Running the Application
+
+Run the Streamlit server:
+
+```
+streamlit run app.py
+```
+
+The application will open in your browser.
+
+---
+
+# 💬 Example Commands
+
+Analysis:
+
+• Which product has the highest revenue?
+• Show monthly sales trend
+• Compare revenue by region
+
+Editing:
+
+• Delete rows where sales = 0
+• Remove duplicate records
+• Fill missing values
+
+Export:
+
+• Export cleaned dataset
+• Download dataset as JSON
+
+---
+
+# 👨‍💻 Author
+
+Jeeveshwaran J
+
+AI Developer | Data Analyst
+
+GitHub
+https://github.com/JeeveshwaranJ
