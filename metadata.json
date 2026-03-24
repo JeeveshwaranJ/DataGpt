@@ -1,0 +1,5 @@
+{
+  "name": "DataGPT — Chat With Your Data",
+  "description": "An AI-powered data analysis platform that allows users to upload datasets and interact with them using natural language. Features automatic insights, visualizations, and predictions.",
+  "requestFramePermissions": []
+}
