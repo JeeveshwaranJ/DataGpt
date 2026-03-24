@@ -264,7 +264,3 @@ Export:
 
 Jeeveshwaran J
 
-AI Developer | Data Analyst
-
-GitHub
-https://github.com/JeeveshwaranJ
